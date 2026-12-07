@@ -1,0 +1,4 @@
+# The only people a commit may credit, as author or co-author: one "Name <email>" per line. tools/attribution.zsh
+# reads this list; anyone not on it is refused, so no tool ever needs to be named here.
+AlbiDR <aalbi97@gmail.com>
+AlbiDR <97815338+AlbiDR@users.noreply.github.com>

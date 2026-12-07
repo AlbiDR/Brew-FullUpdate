@@ -298,9 +298,13 @@ brew_full_update.zsh      the script, and the single source of truth
 native/                   the app window (SwiftUI): run model, views, exclusions
 build-app.sh              builds and verifies the app
 tests/run.sh              tests against a fake brew
+tests/attribution.sh      tests for the commit attribution hooks
+tools/                    commit attribution: the approved people, the check and the hook installer
 assets/                   the app icon (make-icon.swift draws it) and the README images
 make-icon.sh              rebuilds assets/applet.icns and assets/icon.png
 ```
+
+**Commit attribution.** Commits credit only the people in `tools/allowed-contributors`. Run `zsh tools/setup-hooks.zsh` once per clone: the `commit-msg` hook takes any other co-author, or a line crediting a tool, out of the message, and the `pre-push` hook refuses a push whose commits still carry one. `zsh tools/attribution.zsh check` checks the whole history.
 
 `tests/run.sh` doesn't touch your system. `./build-app.sh` compiles the app into `build/Brew Full Update.app`, bundles the script, and checks that the bundled copy is identical to the source. Set `BFU_SIGN_ID` to sign with a real certificate; the default is an ad-hoc signature, so macOS may ask for privacy approvals again after a rebuild.
 
